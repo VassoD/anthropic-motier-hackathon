@@ -1,0 +1,9 @@
+{
+  "1B": { "name": "M. et Mme Dubois", "phone": "06 11 22 33 44" },
+  "2B": { "name": "Mme Laurent", "phone": "06 22 33 44 55" },
+  "3A": { "name": "M. Nguyen", "phone": "06 33 44 55 66" },
+  "3B": { "name": "Mme Okafor", "phone": "06 44 55 66 77" },
+  "4B": { "name": "M. Lefebvre", "phone": "06 55 66 77 88" },
+  "5A": { "name": "Mme Petit", "phone": "06 66 77 88 99" },
+  "6A": { "name": "M. Garcia", "phone": "06 77 88 99 00" }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "claude-hackathon",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "setup": "node --env-file=.env --import tsx src/setup.ts",
+    "start": "node --env-file=.env --import tsx src/server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.9.3",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}

@@ -13,6 +13,10 @@
  * without anyone reading the transcript.
  */
 import Anthropic from "@anthropic-ai/sdk";
+import type {
+  BetaManagedAgentsEventParams,
+  BetaManagedAgentsUserCustomToolResultEventParams,
+} from "@anthropic-ai/sdk/resources/beta/sessions/events.js";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
@@ -148,17 +152,15 @@ async function sendToolResult(
   text: string,
   sessionThreadId: string | null,
 ): Promise<void> {
-  const resultEvent: Record<string, unknown> = {
+  const resultEvent: BetaManagedAgentsUserCustomToolResultEventParams = {
     type: "user.custom_tool_result",
     custom_tool_use_id: toolUseId,
     content: [{ type: "text", text }],
   };
-  if (sessionThreadId) {
-    resultEvent.session_thread_id = sessionThreadId;
-  }
-  await client.beta.sessions.events.send(sessionId, {
-    events: [resultEvent],
-  } as Parameters<typeof client.beta.sessions.events.send>[1]);
+  const event: BetaManagedAgentsEventParams = sessionThreadId
+    ? ({ ...resultEvent, session_thread_id: sessionThreadId } as BetaManagedAgentsEventParams)
+    : resultEvent;
+  await client.beta.sessions.events.send(sessionId, { events: [event] });
 }
 
 async function runIncidentSession(incident: Incident): Promise<void> {
@@ -181,7 +183,7 @@ Access arrangement: the contractor must contact the tenant directly to schedule 
     logTo(incident, "system", "Outcome defined. The platform will grade this run against the rubric.");
 
     for await (const rawEvent of stream) {
-      const event = rawEvent as Record<string, unknown> & { type: string };
+      const event = rawEvent as unknown as Record<string, unknown> & { type: string };
 
       if (event.type === "agent.message") {
         const text = extractText(event.content);
@@ -471,7 +473,7 @@ app.get("/", (_req, res) => {
           description: document.getElementById('desc').value,
         }) });
       const j = await r.json();
-      if (!r.ok) { document.getElementById('out').textContent = 'Erreur: ' + j.error.message; return; }
+      if (!r.ok) { document.getElementById('out').textContent = 'Erreur: ' + (j.error?.message ?? 'envoi impossible'); return; }
       incidentId = j.data.incidentId;
       history.replaceState(null, '', '/?id=' + incidentId);
       track();
